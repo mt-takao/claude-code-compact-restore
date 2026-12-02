@@ -37,7 +37,7 @@ CHANGELOG.md / CHANGELOG.en.md         # 版ごとの変更点（日英）
 
 ## 現在の状態（2026-10-13 時点）
 
-- `main`：v3.0.5。Projects のスレッドの発言・進捗表示、TaskCreate / TaskUpdate のタスクリストに対応済み
+- `main`：v3.0.6。サブエージェントの圧縮（`agent_id` あり）は対象外。Projects のスレッドの発言・進捗表示、TaskCreate / TaskUpdate のタスクリストに対応済み
 - 実機で確認済み：4 つのモードすべて（`plugin` はローカル、`team` は Projects のスレッドの自動圧縮とローカルの手動 `/compact`、`personal` と `global` はローカル）、進捗表示とタスクリストの退避（docs/development-log.md の各「検証」の節）
 - 次にやること・未解決事項は docs/development-log.md の「未解決・次にやること」を参照
 
