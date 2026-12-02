@@ -10,7 +10,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
         python: ["3.9", "3.13"]
-    runs-on: ${{ matrix.os }}
+    # ubuntu-latest（Ubuntu 26.04）には Python 3.9 がないため、Linux は 24.04 に固定する。
+    # ジョブ名（test (ubuntu-latest, 3.9) など）は main の必須チェックの名前なので変えない
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && 'ubuntu-24.04' || matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
