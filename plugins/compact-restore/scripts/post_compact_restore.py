@@ -4,6 +4,7 @@ SessionStart hook: 作業状態をコンテキストへ注入する。
 
   source=compact              … 圧縮前スナップショット + 作業ノート
   source=startup/resume/clear … 作業ノートのみ
+  agent_id あり（サブエージェントの圧縮後） … 何も注入しない
 
 クラウドセッション（CLAUDE_CODE_REMOTE=true。Claude Code Projects のスレッドを含む）では、
 .claude/context/ がその VM 限りで消えうるため、永続化の案内も添える。
@@ -52,6 +53,8 @@ def main():
         hook = json.load(sys.stdin)
     except Exception:
         hook = {}
+    if hook.get("agent_id"):
+        return 0  # メイン会話向けの記録なので、サブエージェントには入れない
     source = hook.get("source", "")
     project_dir = Path(os.environ.get("CLAUDE_PROJECT_DIR") or hook.get("cwd") or os.getcwd())
     ctx = project_dir / ".claude" / "context"

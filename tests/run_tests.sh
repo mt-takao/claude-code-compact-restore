@@ -45,12 +45,18 @@ check "プロジェクト外の作業ファイルは残す"        bash -c "sed 
 check "git ブランチを記録する"                    grep -q "feature/test" "$S"
 check "/compact の focus を記録する"              grep -q "決定事項を残す" "$S"
 check "壊れた入力でも exit 0（圧縮を止めない）"   bash -c "echo garbage | CLAUDE_PROJECT_DIR='$P' python3 '$HOOKS/pre_compact_snapshot.py'"
+cp "$S" "$WORK/latest.before"; N=$(ls "$P/.claude/context/snapshots" | wc -l)
+echo "{\"transcript_path\":\"$T\",\"trigger\":\"auto\",\"agent_id\":\"a1\",\"agent_type\":\"general-purpose\"}" \
+  | CLAUDE_PROJECT_DIR="$P" python3 "$HOOKS/pre_compact_snapshot.py"
+check "サブエージェントの圧縮では最新版を上書きしない" cmp -s "$S" "$WORK/latest.before"
+check "サブエージェントの圧縮では履歴を増やさない"   test "$(ls "$P/.claude/context/snapshots" | wc -l)" = "$N"
 
 echo "■ SessionStart: 注入内容"
 printf '## ゴール\n- テスト用ノート\n' > "$P/.claude/context/working-notes.md"
 check "compact: スナップショットを注入"   bash -c "echo '{\"source\":\"compact\"}' | CLAUDE_PROJECT_DIR='$P' python3 '$HOOKS/post_compact_restore.py' | grep -q '圧縮前スナップショット'"
 check "compact: 作業ノートも注入"         bash -c "echo '{\"source\":\"compact\"}' | CLAUDE_PROJECT_DIR='$P' python3 '$HOOKS/post_compact_restore.py' | grep -q 'テスト用ノート'"
 check "startup: 作業ノートのみ注入"       bash -c "out=\$(echo '{\"source\":\"startup\"}' | CLAUDE_PROJECT_DIR='$P' python3 '$HOOKS/post_compact_restore.py'); echo \"\$out\" | grep -q 'テスト用ノート' && ! echo \"\$out\" | grep -q '圧縮前スナップショット'"
+check "サブエージェントの圧縮後は何も注入しない" bash -c "[ -z \"\$(echo '{\"source\":\"compact\",\"agent_id\":\"a1\"}' | CLAUDE_PROJECT_DIR='$P' python3 '$HOOKS/post_compact_restore.py')\" ]"
 check "出力が正しい JSON"                 bash -c "echo '{\"source\":\"compact\"}' | CLAUDE_PROJECT_DIR='$P' python3 '$HOOKS/post_compact_restore.py' | python3 -c 'import json,sys; json.load(sys.stdin)'"
 E="$WORK/empty"; mkdir -p "$E"
 check "何もなければ何も出力しない"        bash -c "[ -z \"\$(echo '{\"source\":\"startup\"}' | CLAUDE_PROJECT_DIR='$E' python3 '$HOOKS/post_compact_restore.py')\" ]"

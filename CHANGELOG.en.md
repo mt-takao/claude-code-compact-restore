@@ -6,6 +6,10 @@ The plugin version is the `version` in [`plugin.json`](plugins/compact-restore/.
 Fixes that touch only the installer don't bump it and are listed as "Installer".
 The design history and real-world verification results are in [docs/development-log.md](docs/development-log.md) (Japanese).
 
+## v3.0.6 (2026-12-03)
+
+- When a subagent compacts, the kit no longer writes a snapshot or injects anything afterwards. Since Claude Code 2.1.321 the hooks receive `agent_id` when a subagent compacts. Before this, a subagent's compaction overwrote `latest-snapshot.md`, so the main conversation could be restored with the subagent's state
+
 ## Installer (2026-10-13, PR #10 and #11)
 
 - After uninstalling, the ignore entry for `.claude/context/` (working notes and snapshots) is kept while that folder still exists, so files containing your prompts verbatim don't show up in `git status` and get committed by accident (`team` / `plugin` / `personal`). Delete the folder and run `--uninstall` again to remove the entry too

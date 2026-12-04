@@ -8,7 +8,7 @@
 Claude Code で `/compact` や自動圧縮（auto-compact）が走っても、作業の文脈を失わないためのフックとコマンドのセットです。
 ローカルのセッションに加え、自動圧縮のみの [Claude Code Projects](https://code.claude.com/docs/ja/claude-projects) のスレッド（クラウドセッション、リポジトリ 1 つの場合）でも、`team` モードで動きます。
 
-最新版は v3.0.5 です。v1 からの変更点は [変更履歴](#変更履歴) を参照してください。
+最新版は v3.0.6 です。v1 からの変更点は [変更履歴](#変更履歴) を参照してください。
 
 > **English summary:** Hooks and a slash command that preserve working context across Claude Code compaction. A `PreCompact` hook snapshots your task list, recent prompts, edited files and git state; a `SessionStart` hook re-injects that snapshot plus your personal working notes after compaction. Works in local sessions, and in Claude Code Projects threads with one repository (cloud sessions, auto-compact only) via `team` mode. Install as a plugin (`bash install.sh plugin`) or as plain hooks (`team|personal|global`). Requires Python 3.9+.
 
@@ -24,8 +24,8 @@ Claude Code で `/compact` や自動圧縮（auto-compact）が走っても、�
 | 部品 | いつ動くか | 何をするか |
 |---|---|---|
 | `checkpoint` コマンド | 作業の区切りで手動実行 | 作業ノート `.claude/context/working-notes.md` を更新する（ゴール・決定事項・却下案・現在地・次の一手・未解決の論点）。プラグイン導入時は `/compact-restore:checkpoint`、それ以外は `/checkpoint` |
-| `PreCompact` フック | 圧縮の直前に自動 | タスクリスト（TodoWrite、または TaskCreate / TaskUpdate。Projects のスレッドでは進捗表示）・直近のユーザー指示・編集ファイル（一時フォルダの作業ファイルは除く）・更新したメモリ・git 状態・直前の発言をスナップショットとして退避する |
-| `SessionStart` フック | セッション開始時と圧縮直後に自動 | 作業ノートを注入する。圧縮直後はスナップショットもあわせて注入する。クラウドセッションでは記録先の案内も注入する |
+| `PreCompact` フック | 圧縮の直前に自動 | タスクリスト（TodoWrite、または TaskCreate / TaskUpdate。Projects のスレッドでは進捗表示）・直近のユーザー指示・編集ファイル（一時フォルダの作業ファイルは除く）・更新したメモリ・git 状態・直前の発言をスナップショットとして退避する。サブエージェントの圧縮では何もしない |
+| `SessionStart` フック | セッション開始時と圧縮直後に自動 | 作業ノートを注入する。圧縮直後はスナップショットもあわせて注入する。クラウドセッションでは記録先の案内も注入する。サブエージェントの圧縮後は何も注入しない |
 
 作業ノートとスナップショットは**個人のもの**なので、どの導入モードでも git にはコミットされません。
 
@@ -214,6 +214,7 @@ Cowork タブではフックが発火しないという報告があります。
 | v2 | 作業ノートを個人のものにし、`SessionStart` フックで注入。`team` / `personal` / `global` の 3 モードと `--uninstall` |
 | v3.0 | プラグインとして配布（`plugin` モード）。Claude Code Projects・クラウドセッションに対応 |
 | v3.0.1〜v3.0.5 | Projects のスレッドの発言・進捗表示、TaskCreate / TaskUpdate のタスクリストを記録。作業用の一時ファイルを除外 |
+| v3.0.6 | サブエージェントの圧縮ではスナップショットを書かず、注入もしない |
 | インストーラの修正 | 再インストールで `.gitignore` と CLAUDE.md の並びを保つ。アンインストールで `.claude/context/` の除外を残し、もとの設定に戻す |
 
 ## 開発

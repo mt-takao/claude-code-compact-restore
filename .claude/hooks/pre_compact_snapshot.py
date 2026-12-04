@@ -13,6 +13,9 @@ PreCompact hook: 圧縮（/compact・auto-compact）の直前に作業状態を�
   - 編集・作成したファイル（一時フォルダの作業ファイルは除き、メモリは別に記録）
   - 直前の Claude の発言（どこまで進んでいたか）
   - git ブランチ / 未コミット変更
+
+サブエージェントの圧縮（入力に agent_id がある）では何も書かない。
+メイン会話のスナップショットを上書きしたり、履歴の枠を使ったりしないため。
 """
 import html
 import json
@@ -280,6 +283,8 @@ def render(hook, prompts, files, memories, todos, last_assistant, progress, proj
 
 def main():
     hook = read_hook_input()
+    if hook.get("agent_id"):
+        return 0  # サブエージェントの圧縮は対象外
     project_dir = Path(os.environ.get("CLAUDE_PROJECT_DIR") or hook.get("cwd") or os.getcwd()).resolve()
     ctx_dir = project_dir / ".claude" / "context"
     snap_dir = ctx_dir / "snapshots"

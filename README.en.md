@@ -8,7 +8,7 @@
 A set of hooks and a slash command that keep your working context intact when Claude Code runs `/compact` or auto-compaction.
 It works in local sessions, and via `team` mode in [Claude Code Projects](https://code.claude.com/docs/en/claude-projects) threads with one repository (cloud sessions that only auto-compact).
 
-The latest version is v3.0.5. See the [changelog](#changelog) for what changed since v1.
+The latest version is v3.0.6. See the [changelog](#changelog) for what changed since v1.
 
 ## Why
 
@@ -22,8 +22,8 @@ Post-compaction summaries tend to lose concrete details such as which task was i
 | Component | When it runs | What it does |
 |---|---|---|
 | `checkpoint` command | Manually, at natural breakpoints | Updates the working notes `.claude/context/working-notes.md` (goal, decisions, rejected options, current state, next step, open questions). `/compact-restore:checkpoint` when installed as a plugin, `/checkpoint` otherwise |
-| `PreCompact` hook | Automatically, right before compaction | Saves a snapshot of the task list (TodoWrite or TaskCreate / TaskUpdate, or the progress checklist in Projects threads), recent user prompts, edited files (excluding scratch files in temp folders), updated memory files, git state and the last assistant message |
-| `SessionStart` hook | Automatically, at session start and right after compaction | Injects the working notes. Right after compaction, it also injects the snapshot. In cloud sessions it also injects guidance on where to record things |
+| `PreCompact` hook | Automatically, right before compaction | Saves a snapshot of the task list (TodoWrite or TaskCreate / TaskUpdate, or the progress checklist in Projects threads), recent user prompts, edited files (excluding scratch files in temp folders), updated memory files, git state and the last assistant message. Does nothing when a subagent compacts |
+| `SessionStart` hook | Automatically, at session start and right after compaction | Injects the working notes. Right after compaction, it also injects the snapshot. In cloud sessions it also injects guidance on where to record things. Injects nothing after a subagent compacts |
 
 Working notes and snapshots are **personal**, so they are never committed to git in any install mode.
 
@@ -212,6 +212,7 @@ The main changes are below. See [CHANGELOG.en.md](CHANGELOG.en.md) for details.
 | v2 | Working notes became personal and are injected by the `SessionStart` hook. Three modes, `team` / `personal` / `global`, plus `--uninstall` |
 | v3.0 | Distributed as a plugin (`plugin` mode). Support for Claude Code Projects and cloud sessions |
 | v3.0.1–v3.0.5 | Record Projects thread messages and progress checklists, and TaskCreate / TaskUpdate task lists. Leave scratch files out |
+| v3.0.6 | Skip the snapshot and the injection when a subagent compacts |
 | Installer fixes | Re-installing keeps the order of `.gitignore` and CLAUDE.md. Uninstalling keeps the `.claude/context/` ignore entry and restores the original settings |
 
 ## Development
