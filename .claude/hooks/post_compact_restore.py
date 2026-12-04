@@ -4,6 +4,7 @@ SessionStart hook: 作業状態をコンテキストへ注入する。
 
   source=compact              … 圧縮前スナップショット + 作業ノート
   source=startup/resume/clear … 作業ノートのみ
+  agent_id あり（サブエージェントの圧縮後） … 何も注入しない
 
 注入する文章は、フック出力の上限に収まるよう優先度の低いものから削る（compact_restore_core.Injection）。
 上限は環境変数 COMPACT_RESTORE_MAX_CHARS で変えられる。
@@ -56,6 +57,8 @@ def main():
     import compact_restore_core as core
 
     hook = core.read_hook_input()
+    if hook.get("agent_id"):
+        return 0  # メイン会話向けの記録なので、サブエージェントには入れない
     ctx = core.context_dir(core.project_root(hook))
     env = environment()
     inj = core.Injection(core.budget())

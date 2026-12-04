@@ -8,6 +8,9 @@ PreCompact hook: 圧縮（/compact・auto-compact）の直前に作業状態を�
 
 抽出する情報（LLMを使わず transcript から機械的に取れるもの）は compact_restore_claude.py、
 スナップショットの書式と git の状態は compact_restore_core.py を参照。
+
+サブエージェントの圧縮（入力に agent_id がある）では何も書かない。
+メイン会話のスナップショットを上書きしたり、履歴の枠を使ったりしないため。
 """
 import os
 import sys
@@ -21,6 +24,8 @@ def main():
     import compact_restore_core as core
 
     hook = core.read_hook_input()
+    if hook.get("agent_id"):
+        return 0  # サブエージェントの圧縮は対象外
     project_dir = core.project_root(hook)
     data = transcript.read(hook.get("transcript_path"), project_dir)
     md = core.render_snapshot(hook, data, project_dir)
