@@ -39,10 +39,10 @@ CHANGELOG.md / CHANGELOG.en.md         # 版ごとの変更点（日英）
 - コミットの作者は Takao Mukai。プラグインの挙動を変えたら plugin.json の version を上げる
 - このリポジトリ自体にも team モードで導入している（`.claude/hooks/`・`.claude/commands/`・`.claude/settings.json`）。`plugins/compact-restore/` のスクリプトやコマンドを変えたら `bash install.sh team .` を再実行して同期する（テストで一致を確認している）
 
-## 現在の状態（2026-10-13 時点）
+## 現在の状態（2026-12-05 時点）
 
-- `main`：v3.0.6。サブエージェントの圧縮（`agent_id` あり）は対象外。Projects のスレッドの発言・進捗表示、TaskCreate / TaskUpdate のタスクリストに対応済み
-- v3.1.0（PR 作成中、2026-10-31）：注入量の制御、見出しの並べ替え、形式変化の警告、スクリプトの分割。続けて Codex CLI 対応（v3.2.0）を予定
+- `main`：v3.1.0（2026-12-05）。注入量の制御、見出しの並べ替え、形式変化の警告、スクリプトの分割。サブエージェントの圧縮（`agent_id` あり）は対象外。Projects のスレッドの発言・進捗表示、TaskCreate / TaskUpdate のタスクリストに対応済み
+- 次は Codex CLI 対応（v3.2.0）を予定
 - 実機で確認済み：4 つのモードすべて（`plugin` はローカル、`team` は Projects のスレッドの自動圧縮とローカルの手動 `/compact`、`personal` と `global` はローカル）、進捗表示とタスクリストの退避（docs/development-log.md の各「検証」の節）
 - 次にやること・未解決事項は docs/development-log.md の「未解決・次にやること」を参照
 

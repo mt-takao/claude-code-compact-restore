@@ -8,7 +8,7 @@
 Claude Code で `/compact` や自動圧縮（auto-compact）が走っても、作業の文脈を失わないためのフックとコマンドのセットです。
 ローカルのセッションに加え、自動圧縮のみの [Claude Code Projects](https://code.claude.com/docs/ja/claude-projects) のスレッド（クラウドセッション、リポジトリ 1 つの場合）でも、`team` モードで動きます。
 
-最新版は v3.0.6 です。v1 からの変更点は [変更履歴](#変更履歴) を参照してください。
+最新版は v3.1.0 です。v1 からの変更点は [変更履歴](#変更履歴) を参照してください。
 
 > **English summary:** Hooks and a slash command that preserve working context across Claude Code compaction. A `PreCompact` hook snapshots your task list, recent prompts, edited files and git state; a `SessionStart` hook re-injects that snapshot plus your personal working notes after compaction. Works in local sessions, and in Claude Code Projects threads with one repository (cloud sessions, auto-compact only) via `team` mode. Install as a plugin (`bash install.sh plugin`) or as plain hooks (`team|personal|global`). Requires Python 3.9+.
 

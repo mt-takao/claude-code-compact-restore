@@ -8,7 +8,7 @@
 A set of hooks and a slash command that keep your working context intact when Claude Code runs `/compact` or auto-compaction.
 It works in local sessions, and via `team` mode in [Claude Code Projects](https://code.claude.com/docs/en/claude-projects) threads with one repository (cloud sessions that only auto-compact).
 
-The latest version is v3.0.6. See the [changelog](#changelog) for what changed since v1.
+The latest version is v3.1.0. See the [changelog](#changelog) for what changed since v1.
 
 ## Why
 

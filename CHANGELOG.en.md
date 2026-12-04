@@ -6,7 +6,7 @@ The plugin version is the `version` in [`plugin.json`](plugins/compact-restore/.
 Fixes that touch only the installer don't bump it and are listed as "Installer".
 The design history and real-world verification results are in [docs/development-log.md](docs/development-log.md) (Japanese).
 
-## v3.1.0 (unreleased)
+## v3.1.0 (2026-12-05)
 
 - The injected text is now kept within 9,000 characters so it stays under the hook output limit (10,000 characters). Previously up to 12,000 characters of snapshot plus 6,000 of working notes could be injected, and anything over the limit was replaced by a 2,000-character preview. When it's too long, the lowest-priority parts are trimmed first (updated memory → edited files → uncommitted file list → older prompts → end of the working notes → last message) and the location of the full text is added. Change the limit with the `COMPACT_RESTORE_MAX_CHARS` environment variable
 - Snapshot sections are now ordered tasks → recent prompts → last message → git → edited files → memory, so the key points come first. Section names and contents are unchanged
